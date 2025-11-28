@@ -1,0 +1,44 @@
+<html>
+<head>
+  <title>Student Registration</title>
+  <style>
+    .step { display: none; }
+    .active { display: block; }
+    button { margin: 5px; }
+  </style>
+</head>
+<body>
+  <h2>Student Registration Form</h2>
+
+  <!-- Step 1 -->
+  <div id="step1" class="step active">
+    <label>Name: <input type="text" id="name"></label><br><br>
+    <label>Email: <input type="email" id="email"></label><br><br>
+    <button onclick="nextStep()">Next</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="step2" class="step">
+    <h3>Summary</h3>
+    <p id="summary"></p>
+    <button onclick="prevStep()">Back</button>
+    <button onclick="alert('Form submitted!')">Submit</button>
+  </div>
+
+  <script>
+    function nextStep() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      document.getElementById("summary").innerText = 
+        `Name: ${name}\nEmail: ${email}`;
+      document.getElementById("step1").classList.remove("active");
+      document.getElementById("step2").classList.add("active");
+    }
+
+    function prevStep() {
+      document.getElementById("step2").classList.remove("active");
+      document.getElementById("step1").classList.add("active");
+    }
+  </script>
+</body>
+</html>
